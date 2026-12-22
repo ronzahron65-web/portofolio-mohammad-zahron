@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Portofolio Mohammad Zahron — siswa RPL di SMKN 3 Tuban, finalis Jatim Cybersecurity Competition (JCC) 2026. Project belajar web, keamanan siber, dan Python." />
+    <link rel="icon" href="data:," />
+    <title>Portofolio Mohammad Zahron</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#0a0e14;
+        --bg-2:#0e141f;
+        --panel:#121a28;
+        --panel-2:#16203280;
+        --line:#22304a;
+        --line-soft:#1a2639;
+        --ink:#e8eef7;
+        --ink-2:#a9b8cc;
+        --ink-3:#71839c;
+        --accent:#2dd4bf;
+        --accent-ink:#06231f;
+        --accent-2:#38bdf8;
+        --amber:#fbbf24;
+        --rose:#fb7185;
+        --radius:18px;
+        --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+        --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;background:var(--bg);color:var(--ink);
+        font-family:var(--font);font-size:16px;line-height:1.65;
+        -webkit-font-smoothing:antialiased;
+        padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+      }
+      a{color:inherit}
+      ::selection{background:var(--accent);color:var(--accent-ink)}
+
+      .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+      /* ---------- Nav ---------- */
+      .nav{
+        position:sticky;top:0;z-index:50;
+        background:rgba(10,14,20,.86);backdrop-filter:blur(12px);
+        border-bottom:1px solid var(--line-soft);
+      }
+      .nav-in{display:flex;align-items:center;gap:16px;min-height:60px}
+      .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:-.01em;min-height:40px}
+      .brand-mark{
+        width:34px;height:34px;border-radius:10px;flex:none;
+        display:grid;place-items:center;
+        background:linear-gradient(135deg,var(--accent),var(--accent-2));
+        color:var(--accent-ink);font-family:var(--mono);font-weight:700;font-size:15px;
+      }
+      .brand small{display:block;font-weight:500;font-size:11.5px;color:var(--ink-3);letter-spacing:.02em;line-height:1.2}
+      .nav-links{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+      .nav-links a{
+        text-decoration:none;color:var(--ink-2);font-size:14px;font-weight:600;
+        padding:9px 12px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center;
+      }
+      .nav-links a:hover{color:var(--ink);background:var(--panel)}
+
+      /* ---------- Hero ---------- */
+      .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line-soft)}
+      .hero::before{
+        content:"";position:absolute;inset:0;pointer-events:none;
+        background:
+          radial-gradient(560px 320px at 85% -10%,rgba(45,212,191,.16),transparent 65%),
+          radial-gradient(520px 300px at -10% 110%,rgba(56,189,248,.12),transparent 65%),
+          linear-gradient(var(--line-soft) 1px,transparent 1px),
+          linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
+        background-size:auto,auto,56px 56px,56px 56px;
+        mask-image:linear-gradient(180deg,#000 55%,transparent);
+        -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);
+        opacity:.55;
+      }
+      .hero-in{position:relative;padding-top:64px;padding-bottom:56px}
+      .status{
+        display:inline-flex;align-items:center;gap:8px;
+        font-family:var(--mono);font-size:12.5px;color:var(--accent);
+        border:1px solid rgba(45,212,191,.35);background:rgba(45,212,191,.08);
+        padding:6px 12px;border-radius:999px;
+      }
+      .status .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(45,212,191,.18)}
+      h1{
+        margin:20px 0 0;font-size:clamp(38px,7.5vw,68px);line-height:1.05;
+        letter-spacing:-.025em;font-weight:800;max-width:14ch;
+      }
+      h1 .grad{
+        background:linear-gradient(92deg,var(--accent),var(--accent-2));
+        -webkit-background-clip:text;background-clip:text;color:transparent;
+      }
+      .hero-sub{margin:18px 0 0;font-size:clamp(16px,2.4vw,19px);color:var(--ink-2);max-width:58ch}
+      .hero-sub strong{color:var(--ink);font-weight:700}
+      .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+      .btn{
+        display:inline-flex;align-items:center;gap:9px;min-height:48px;
+        padding:12px 20px;border-radius:13px;font-weight:700;font-size:15px;
+        text-decoration:none;border:1px solid transparent;cursor:pointer;
+        font-family:var(--font);transition:transform .15s ease,background .15s ease,border-color .15s ease;
+      }
+      .btn:active{transform:translateY(1px)}
+      .btn-primary{background:var(--accent);color:var(--accent-ink)}
+      .btn-primary:hover{background:#5eead4}
+      .btn-ghost{background:var(--panel);color:var(--ink);border-color:var(--line)}
+      .btn-ghost:hover{border-color:var(--ink-3)}
+      .btn svg{width:18px;height:18px;flex:none}
+      .hero-meta{
+        display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:38px;
+        font-family:var(--mono);font-size:13px;color:var(--ink-3);
+      }
+      .hero-meta span{display:inline-flex;align-items:center;gap:8px}
+      .hero-meta svg{width:15px;height:15px;color:var(--accent)}
+      .hero-meta b{color:var(--ink-2);font-weight:500}
+
+      /* ---------- Sections ---------- */
+      section{padding:64px 0 8px}
+      .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px;flex-wrap:wrap}
+      .sec-num{font-family:var(--mono);font-size:13px;color:var(--accent);font-weight:700}
+      h2{margin:0;font-size:clamp(26px,4.5vw,34px);letter-spacing:-.02em;font-weight:800}
+      .sec-lead{color:var(--ink-2);max-width:64ch;margin:6px 0 30px}
+
+      /* ---------- Tentang ---------- */
+      .about-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:20px;align-items:start}
+      .about-text p{margin:0 0 16px;color:var(--ink-2);font-size:16.5px}
+      .about-text p strong{color:var(--ink)}
+      .fact-card{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:8px 20px}
+      .fact{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid var(--line-soft);align-items:flex-start}
+      .fact:last-child{border-bottom:0}
+      .fact svg{width:19px;height:19px;color:var(--accent);flex:none;margin-top:3px}
+      .fact dt{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+      .fact dd{margin:1px 0 0;font-weight:600;font-size:15px}
+      .fact dd span{color:var(--ink-2);font-weight:500}
+
+      /* ---------- Project ---------- */
+      .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+      .chip{
+        min-height:40px;padding:8px 16px;border-radius:999px;cursor:pointer;
+        background:transparent;border:1px solid var(--line);color:var(--ink-2);
+        font-family:var(--font);font-size:14px;font-weight:600;
+        transition:background .15s ease,color .15s ease,border-color .15s ease;
+      }
+      .chip:hover{color:var(--ink);border-color:var(--ink-3)}
+      .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+      .projects{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+      .card{
+        background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);
+        padding:26px;display:flex;flex-direction:column;gap:0;
+        transition:border-color .18s ease,transform .18s ease;
+      }
+      .card:hover{border-color:var(--line);transform:translateY(-2px)}
+      .card[hidden]{display:none}
+      .card.featured{
+        grid-column:1/-1;
+        background:
+          radial-gradient(480px 240px at 100% 0%,rgba(45,212,191,.13),transparent 65%),
+          var(--panel);
+        border-color:rgba(45,212,191,.32);
+      }
+      .card-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+      .card-icon{
+        width:44px;height:44px;border-radius:12px;flex:none;display:grid;place-items:center;
+        background:var(--bg-2);border:1px solid var(--line-soft);color:var(--accent);
+      }
+      .card-icon svg{width:22px;height:22px}
+      .badge{
+        font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.04em;
+        padding:5px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;
+      }
+      .badge-live{background:rgba(45,212,191,.14);color:var(--accent);border:1px solid rgba(45,212,191,.4)}
+      .badge-live .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+      .badge-cat{background:var(--bg-2);color:var(--ink-2);border:1px solid var(--line-soft)}
+      .badge-wip{background:rgba(251,191,36,.12);color:var(--amber);border:1px solid rgba(251,191,36,.38)}
+      .card h3{margin:0;font-size:21px;letter-spacing:-.015em;font-weight:800}
+      .card.featured h3{font-size:26px}
+      .card p{margin:9px 0 0;color:var(--ink-2);font-size:15px}
+      .card ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+      .card ul li{color:var(--ink-2);font-size:14.5px;padding-left:22px;position:relative}
+      .card ul li::before{
+        content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:2px;
+        background:var(--accent);opacity:.75;
+      }
+      .card ul li b{color:var(--ink);font-weight:600}
+      .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+      .tag{
+        font-family:var(--mono);font-size:12px;color:var(--ink-2);
+        background:var(--bg-2);border:1px solid var(--line-soft);
+        padding:4px 10px;border-radius:8px;
+      }
+      .card-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line-soft)}
+      .card-actions .btn{min-height:44px;padding:10px 17px;font-size:14.5px;border-radius:11px}
+      .card-note{margin-top:auto;padding-top:20px;font-family:var(--mono);font-size:12.5px;color:var(--ink-3)}
+
+      /* ---------- Sertifikat ---------- */
+      .cert{
+        position:relative;overflow:hidden;border-radius:var(--radius);
+        border:1px solid rgba(251,191,36,.35);
+        background:
+          radial-gradient(520px 260px at 0% 0%,rgba(251,191,36,.13),transparent 65%),
+          var(--panel);
+        padding:32px;
+        display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start;
+      }
+      .cert-badge{
+        width:76px;height:76px;border-radius:20px;flex:none;display:grid;place-items:center;
+        background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.4);color:var(--amber);
+      }
+      .cert-badge svg{width:38px;height:38px}
+      .cert .badge{background:rgba(251,191,36,.12);color:var(--amber);border:1px solid rgba(251,191,36,.38)}
+      .cert h3{margin:12px 0 0;font-size:clamp(22px,4vw,28px);letter-spacing:-.02em;font-weight:800;line-height:1.2}
+      .cert p{margin:10px 0 0;color:var(--ink-2);max-width:62ch}
+      .cert p strong{color:var(--ink)}
+      .cert-steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+      .cert-steps span{
+        font-family:var(--mono);font-size:12.5px;color:var(--ink-2);
+        border:1px solid var(--line);background:var(--bg-2);
+        padding:6px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;
+      }
+      .cert-steps svg{width:14px;height:14px;color:var(--amber)}
+
+      /* ---------- Kontak ---------- */
+      .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+      .contact-card{
+        background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);
+        padding:24px;text-decoration:none;display:flex;flex-direction:column;gap:4px;
+        transition:border-color .18s ease,transform .18s ease;min-height:44px;
+      }
+      a.contact-card:hover{border-color:var(--line);transform:translateY(-2px)}
+      .contact-card .card-icon{margin-bottom:12px}
+      .contact-card h3{margin:0;font-size:17px;font-weight:800}
+      .contact-card p{margin:0;color:var(--ink-2);font-size:14.5px;word-break:break-word}
+      .contact-card .go{
+        margin-top:14px;font-family:var(--mono);font-size:12.5px;color:var(--accent);
+        display:inline-flex;align-items:center;gap:6px;font-weight:700;
+      }
+      .contact-card .go svg{width:14px;height:14px}
+      .copy-btn{
+        margin-top:14px;align-self:flex-start;min-height:40px;padding:8px 14px;border-radius:10px;
+        background:var(--bg-2);border:1px solid var(--line);color:var(--ink);
+        font-family:var(--font);font-size:13.5px;font-weight:700;cursor:pointer;
+        display:inline-flex;align-items:center;gap:7px;
+      }
+      .copy-btn:hover{border-color:var(--ink-3)}
+      .copy-btn svg{width:15px;height:15px;color:var(--accent)}
+
+      footer{
+        margin-top:72px;border-top:1px solid var(--line-soft);
+        padding:30px 0 calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      }
+      .foot-in{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between}
+      .foot-in p{margin:0;color:var(--ink-3);font-size:14px}
+      .foot-in .mono{font-family:var(--mono);font-size:12.5px}
+
+      /* Konten selalu terlihat; animasi hanya sentuhan masuk di hero. */
+      @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+      .hero-in>*{animation:rise .55s ease both}
+      .hero-in>*:nth-child(2){animation-delay:.06s}
+      .hero-in>*:nth-child(3){animation-delay:.12s}
+      .hero-in>*:nth-child(4){animation-delay:.18s}
+      .hero-in>*:nth-child(5){animation-delay:.24s}
+
+      @media (max-width:820px){
+        .about-grid{grid-template-columns:1fr}
+        .projects{grid-template-columns:1fr}
+        .contact-grid{grid-template-columns:1fr}
+        .cert{grid-template-columns:1fr;padding:26px}
+        .hero-in{padding-top:46px;padding-bottom:44px}
+        section{padding-top:52px}
+      }
+      @media (max-width:560px){
+        .brand>span:last-child{display:none}
+        .nav-links{flex-wrap:nowrap}
+        .nav-links a{padding:9px 8px;font-size:13.5px;white-space:nowrap}
+        .card{padding:22px}
+        .hero-cta .btn{flex:1 1 auto;justify-content:center}
+      }
+      @media (prefers-reduced-motion:reduce){
+        html{scroll-behavior:auto}
+        .hero-in>*{animation:none}
+        .card,.contact-card,.btn{transition:none}
+      }
+    </style>
+  </head>
+  <body>
+
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="#atas" aria-label="Mohammad Zahron — ke atas">
+          <span class="brand-mark" aria-hidden="true">MZ</span>
+          <span>Mohammad Zahron<small>Siswa RPL · SMKN 3 Tuban</small></span>
+        </a>
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <a href="#tentang">Tentang</a>
+          <a href="#project">Project</a>
+          <a href="#sertifikat">Sertifikat</a>
+          <a href="#kontak">Kontak</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="atas">
+      <!-- ============ HERO ============ -->
+      <div class="hero">
+        <div class="wrap hero-in">
+          <span class="status"><span class="dot" aria-hidden="true"></span>Finalis JCC 2026 · Dinas Kominfo Jatim</span>
+          <h1>Halo, saya <span class="grad">Mohammad Zahron</span></h1>
+          <p class="hero-sub">
+            Siswa <strong>Rekayasa Perangkat Lunak (RPL)</strong> di <strong>SMKN 3 Tuban</strong> yang lagi
+            serius belajar membangun web dan mendalami <strong>keamanan siber</strong> — dari aplikasi
+            inventaris sekolah sampai alat cek keamanan tautan.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#project">
+              Lihat Project
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/ronzahron65-web" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+              GitHub
+            </a>
+            <a class="btn btn-ghost" href="#kontak">Hubungi Saya</a>
+          </div>
+          <div class="hero-meta">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/></svg>
+              <b>RPL — SMKN 3 Tuban</b>
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
+              <b>Minat: keamanan siber &amp; web</b>
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z"/><path d="M2 12h20"/></svg>
+              <b>5 project belajar</b>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ TENTANG ============ -->
+      <section id="tentang" class="wrap">
+        <div class="sec-head reveal">
+          <span class="sec-num">01</span>
+          <h2>Tentang Saya</h2>
+        </div>
+        <p class="sec-lead reveal">Siswa jurusan RPL yang belajar dengan cara membangun — tiap project di bawah adalah hasil latihan nyata, bukan sekadar teori.</p>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>
+              Saya <strong>Mohammad Zahron</strong>, siswa <strong>Rekayasa Perangkat Lunak</strong> di
+              <strong>SMKN 3 Tuban</strong>. Di sekolah saya belajar dasar-dasar pemrograman dan
+              pengembangan aplikasi, lalu saya lanjutkan sendiri di luar jam pelajaran lewat
+              project-project kecil yang benar-benar saya pakai dan uji.
+            </p>
+            <p>
+              Minat terbesar saya ada di <strong>keamanan siber</strong>. Saya pernah lolos babak
+              penyisihan dan melaju ke Grand Final <strong>Jatim Cybersecurity Competition (JCC) 2026</strong>,
+              dan dari situ saya makin semangat membuat alat bantu keamanan sederhana — seperti
+              pengecek tautan mencurigakan dan pendeteksi malware berbasis heuristik.
+            </p>
+            <p>
+              Di luar coding, saya suka <strong>bermain badminton</strong> buat jaga badan tetap
+              aktif, dan saya juga mengelola channel YouTube <strong>Zahron Ron</strong> sebagai
+              tempat berbagi hasil belajar dan karya.
+            </p>
+          </div>
+          <dl class="fact-card reveal">
+            <div class="fact">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+              <div><dt>Nama</dt><dd>Mohammad Zahron</dd></div>
+            </div>
+            <div class="fact">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/></svg>
+              <div><dt>Sekolah</dt><dd>SMKN 3 Tuban <span>· jurusan RPL</span></dd></div>
+            </div>
+            <div class="fact">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
+              <div><dt>Fokus Belajar</dt><dd>Web &amp; keamanan siber</dd></div>
+            </div>
+            <div class="fact">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 1 0 11 12H2"/><path d="M14.5 8.5A2.5 2.5 0 1 1 17 11h5"/><path d="M17 11a2.5 2.5 0 0 0 0-5"/><path d="M7 11a2.5 2.5 0 0 1 0 5"/><circle cx="12" cy="12" r="2"/></svg>
+              <div><dt>Hobi</dt><dd>Badminton</dd></div>
+            </div>
+            <div class="fact">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>
+              <div><dt>Yang Sedang Dipelajari</dt><dd>HTML · CSS · JavaScript · PHP · MySQL · Python</dd></div>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ============ PROJECT ============ -->
+      <section id="project" class="wrap">
+        <div class="sec-head reveal">
+          <span class="sec-num">02</span>
+          <h2>Project Belajar</h2>
+        </div>
+        <p class="sec-lead reveal">Lima project yang saya bangun selama belajar. Semuanya project latihan pribadi dan tugas sekolah — saya labeli apa adanya, termasuk yang masih dalam pengembangan.</p>
+
+        <div class="filters reveal" role="group" aria-label="Filter project">
+          <button type="button" class="chip" data-filter="semua" aria-pressed="true">Semua</button>
+          <button type="button" class="chip" data-filter="web" aria-pressed="false">Web</button>
+          <button type="button" class="chip" data-filter="keamanan" aria-pressed="false">Keamanan</button>
+          <button type="button" class="chip" data-filter="python" aria-pressed="false">Python</button>
+        </div>
+
+        <div class="projects">
+          <!-- 1. Web PPKn -->
+          <article class="card featured reveal" data-cat="web">
+            <div class="card-top">
+              <span class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+              </span>
+              <span class="badge badge-live"><span class="dot" aria-hidden="true"></span>Live di GitHub Pages</span>
+              <span class="badge badge-cat">Web Belajar</span>
+            </div>
+            <h3>Web PPKn Kelas 12</h3>
+            <p>
+              Website belajar PPKn untuk kelas 12 yang mencakup materi semester 1 sampai semester 2,
+              dibuat supaya teman sekelas bisa belajar bareng lewat satu tautan. Ini project pertama
+              saya yang terbit publik dan bisa dibuka siapa saja.
+            </p>
+            <ul>
+              <li><b>7 bab</b> materi Kurikulum Merdeka, semester 1–2, lengkap dengan ringkasan dan poin penting</li>
+              <li><b>Kuis 21 soal</b> dengan pembahasan dan skor akhir</li>
+              <li><b>28 kartu istilah</b> buat hafalan, plus pencarian materi dan filter semester</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">GitHub Pages</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="https://ronzahron65-web.github.io/web-ppkn-kelas-12/" target="_blank" rel="noopener">
+                Lihat Demo
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+              </a>
+              <a class="btn btn-ghost" href="https://github.com/ronzahron65-web/web-ppkn-kelas-12" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                GitHub
+              </a>
+            </div>
+          </article>
+
+          <!-- 2. Inventaris Sekolah -->
+          <article class="card reveal" data-cat="web">
+            <div class="card-top">
+              <span class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>
+              </span>
+              <span class="badge badge-cat">Aplikasi Web · PHP + MySQL</span>
+            </div>
+            <h3>Inventaris Sekolah</h3>
+            <p>
+              Aplikasi web untuk mencatat barang inventaris sekolah. Project pertama saya yang
+              memakai database beneran — dari sini saya belajar alur CRUD dari form sampai ke tabel.
+            </p>
+            <ul>
+              <li>Fitur <b>lihat, tambah, edit, dan hapus</b> data barang (CRUD)</li>
+              <li>Tabel barang berisi <b>nama, kategori, jumlah, kondisi, dan lokasi</b></li>
+              <li>Terhubung ke database MySQL <b>inventaris_sekolah</b></li>
+            </ul>
+            <div class="tags">
+              <span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">CRUD</span>
+            </div>
+            <p class="card-note">// project belajar — jalan di server lokal</p>
+          </article>
+
+          <!-- 3. Cek Link -->
+          <article class="card reveal" data-cat="keamanan web">
+            <div class="card-top">
+              <span class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              </span>
+              <span class="badge badge-cat">Keamanan Web</span>
+            </div>
+            <h3>Cek Link Aman atau Palsu</h3>
+            <p>
+              Alat bantu sederhana untuk menilai apakah sebuah tautan terlihat aman atau
+              mencurigakan sebelum diklik — terinspirasi dari banyaknya link phishing yang
+              beredar di grup chat.
+            </p>
+            <ul>
+              <li>Skor keamanan <b>0–100</b> dengan status <b>AMAN / WASPADA / BERBAHAYA</b></li>
+              <li>Menilai dari <b>14 sinyal</b> pada struktur tautan</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">JavaScript</span><span class="tag">Anti-Phishing</span>
+            </div>
+            <p class="card-note">// project belajar keamanan web</p>
+          </article>
+
+          <!-- 4. Pendeteksi Malware -->
+          <article class="card reveal" data-cat="keamanan web">
+            <div class="card-top">
+              <span class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>
+              </span>
+              <span class="badge badge-cat">Keamanan Web</span>
+            </div>
+            <h3>Pendeteksi Malware</h3>
+            <p>
+              Pemindai sederhana bergaya terminal yang memeriksa file dan skrip secara heuristik
+              untuk mencari pola-pola yang mencurigakan.
+            </p>
+            <ul>
+              <li>Tiga mode periksa: tab <b>FILE</b>, <b>HASH</b>, dan <b>SKRIP-TEKS</b></li>
+              <li>Deteksi berbasis <b>heuristik</b>, tampilan ala terminal</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">JavaScript</span><span class="tag">Heuristik</span><span class="tag">Terminal UI</span>
+            </div>
+            <p class="card-note">// project belajar keamanan web</p>
+          </article>
+
+          <!-- 5. Hand Tracking Draw -->
+          <article class="card reveal" data-cat="python">
+            <div class="card-top">
+              <span class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6.5a1.5 1.5 0 0 0-3 0V11"/><path d="M15 10V4.5a1.5 1.5 0 0 0-3 0V10"/><path d="M12 10.5V6a1.5 1.5 0 0 0-3 0v8"/><path d="M18 8a1.5 1.5 0 0 1 3 0v6.5c0 4-2.7 6.5-6.5 6.5S8 18.6 6.4 15.2L4.6 11.4c-.4-.9.1-1.9 1-2.1.7-.2 1.4.2 1.7.8L9 13"/></svg>
+              </span>
+              <span class="badge badge-wip">Dalam Pengembangan</span>
+              <span class="badge badge-cat">Python Desktop</span>
+            </div>
+            <h3>Hand Tracking Draw</h3>
+            <p>
+              Aplikasi desktop Python untuk menggambar di udara memakai gerakan jari telunjuk
+              yang dilacak webcam. Masih tahap pengujian kamera, jadi belum saya anggap selesai.
+            </p>
+            <ul>
+              <li>Melacak <b>jari telunjuk</b> lewat webcam sebagai pena gambar</li>
+              <li>Memakai <b>MediaPipe</b> untuk deteksi tangan</li>
+              <li>Status: <b>masih pengujian kamera</b></li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">MediaPipe</span><span class="tag">Webcam</span>
+            </div>
+            <p class="card-note">// masih dalam pengembangan</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ SERTIFIKAT ============ -->
+      <section id="sertifikat" class="wrap">
+        <div class="sec-head reveal">
+          <span class="sec-num">03</span>
+          <h2>Sertifikat &amp; Pencapaian</h2>
+        </div>
+        <p class="sec-lead reveal">Pencapaian yang paling berkesan selama saya belajar keamanan siber.</p>
+
+        <article class="cert reveal">
+          <div class="cert-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/><path d="m9.5 9 1.8 1.8L15 7"/></svg>
+          </div>
+          <div>
+            <span class="badge">Finalis · 2026</span>
+            <h3>Jatim Cybersecurity Competition (JCC) 2026</h3>
+            <p>
+              Kompetisi keamanan siber tingkat Jawa Timur yang diselenggarakan oleh
+              <strong>Dinas Kominfo Provinsi Jawa Timur</strong>. Saya lolos babak penyisihan
+              dan mengikuti <strong>Grand Final secara luring</strong> sebagai finalis.
+            </p>
+            <div class="cert-steps">
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                Lolos babak penyisihan
+              </span>
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                Grand Final luring
+              </span>
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>
+                Dinas Kominfo Provinsi Jawa Timur
+              </span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============ KONTAK ============ -->
+      <section id="kontak" class="wrap">
+        <div class="sec-head reveal">
+          <span class="sec-num">04</span>
+          <h2>Kontak</h2>
+        </div>
+        <p class="sec-lead reveal">Mau ngobrol soal project, belajar bareng, atau sekadar menyapa? Silakan hubungi saya lewat salah satu jalur ini.</p>
+
+        <div class="contact-grid">
+          <div class="contact-card reveal">
+            <span class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            </span>
+            <h3>Email</h3>
+            <p id="email-text">ronzahron65@gmail.com</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <a class="copy-btn" href="mailto:ronzahron65@gmail.com" style="text-decoration:none">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                Kirim Email
+              </a>
+              <button type="button" class="copy-btn" id="copy-email">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span id="copy-label">Salin Email</span>
+              </button>
+            </div>
+          </div>
+
+          <a class="contact-card reveal" href="https://github.com/ronzahron65-web" target="_blank" rel="noopener">
+            <span class="card-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            </span>
+            <h3>GitHub</h3>
+            <p>github.com/ronzahron65-web</p>
+            <span class="go">Buka profil
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </span>
+          </a>
+
+          <a class="contact-card reveal" href="https://www.youtube.com/@ZahronRon" target="_blank" rel="noopener">
+            <span class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
+            </span>
+            <h3>YouTube</h3>
+            <p>Zahron Ron · @ZahronRon</p>
+            <span class="go">Buka channel
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot-in">
+        <p>© 2026 Mohammad Zahron — siswa RPL SMKN 3 Tuban.</p>
+        <p class="mono">dibangun dengan HTML · CSS · JavaScript</p>
+      </div>
+    </footer>
+
+    <script>
+      // Filter project
+      (function () {
+        var chips = document.querySelectorAll(".chip[data-filter]");
+        var cards = document.querySelectorAll(".card[data-cat]");
+        chips.forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            var f = chip.getAttribute("data-filter");
+            chips.forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+            cards.forEach(function (card) {
+              var cats = (card.getAttribute("data-cat") || "").split(/\s+/);
+              card.hidden = !(f === "semua" || cats.indexOf(f) !== -1);
+            });
+          });
+        });
+      })();
+
+      // Salin email
+      (function () {
+        var btn = document.getElementById("copy-email");
+        var label = document.getElementById("copy-label");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+          var email = "ronzahron65@gmail.com";
+          function done() {
+            label.textContent = "Tersalin!";
+            setTimeout(function () { label.textContent = "Salin Email"; }, 2000);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(done).catch(function () { fallback(); });
+          } else { fallback(); }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = email;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); } catch (e) { label.textContent = email; }
+            document.body.removeChild(ta);
+          }
+        });
+      })();
+
+    </script>
+  </body>
+</html>
